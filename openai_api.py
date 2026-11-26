@@ -109,10 +109,7 @@ async def create_chat_completion(request: ChatCompletionRequest, entry: dict = D
                 media_type="text/event-stream",
                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
             )
-        return await chat_completion(
-            body,
-            langsmith_extra={"metadata": {"user": entry["user"], "project": entry["project"]}},
-        )
+        return await chat_completion(body)
 
     except UpstreamError as e:
         if e.payload:

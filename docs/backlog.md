@@ -13,7 +13,6 @@ When an item is done, delete it here and record it in `docs/history.md`.
   llama-server is useful. Rebuild and check it.
 - **Hard kill leaves the backend running.** Ctrl+C stops backends through the lifespan, but a
   hard kill of llm-server orphans the llama-server process.
-- **Streaming requests aren't traced** in LangSmith; only non-streaming `chat_completion` is.
 
 ## New features
 

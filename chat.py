@@ -18,8 +18,6 @@ LLAMACPP_BASE_URL); the body is forwarded untouched apart from `model`.
 import time
 from collections.abc import AsyncIterator
 
-from langsmith import traceable
-
 from model_manager import MANAGER
 from providers.openai_compatible import OpenAICompatibleProvider
 from settings import OPENAI_COMPATIBLE_UPSTREAMS, UPSTREAM_TIMEOUT_SECONDS
@@ -101,7 +99,6 @@ def _log_usage(provider: str, model: str, response: dict, elapsed: float) -> Non
     )
 
 
-@traceable(run_type="llm", name="llm-server.chat")
 async def chat_completion(body: dict) -> dict:
     provider, model = parse_model(body["model"])
     start = time.perf_counter()

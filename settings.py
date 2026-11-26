@@ -5,10 +5,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEYS: list[dict] = json.loads(os.getenv("API_KEYS", "[]"))
-LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "false")
-LANGCHAIN_ENDPOINT = os.getenv("LANGCHAIN_ENDPOINT")
-LANGCHAIN_API_KEY = os.getenv("LANGCHAIN_API_KEY")
-LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT")
 
 # Local inference servers that already speak the OpenAI chat-completions API.
 # /v1/chat/completions forwards to them untouched (tools, streaming, sampling

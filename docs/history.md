@@ -25,3 +25,7 @@ How llm-server got its current shape, 2–3 lines per change. Current design: th
 - **2026-11-11: MLflow removed.** Eval runs are recorded only in `evals/results/*.jsonl` (summary
   line now includes average latency). The MLflow model registry went too: nothing read its aliases
   and the benchmark run it needed was gone. LangSmith stays for tracing.
+- **2026-11-26: LangSmith removed.** Tracing moved to the gateway, which logs every call to Argus
+  (self-hosted Langfuse, `~/projects/argus`); llm-server only sees the gateway's key, so its own
+  traces would duplicate them without the client's identity. Dropped `@traceable`, the
+  `LANGCHAIN_*` settings and the `langsmith` dependency.

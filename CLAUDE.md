@@ -99,7 +99,7 @@ This file holds only instructions and rules.
   it changes, so adding a model needs no restart. Model-specific flags belong there.
 - `--reload` restarts the resident backend on every save.
 - Config is `settings.py` from `.env`: `LLAMACPP_BASE_URL`, `UPSTREAM_TIMEOUT_SECONDS` (300),
-  `API_KEYS`, `LANGCHAIN_*`, `MODELS_FILE`; `LOG_LEVEL` sets console verbosity only (the file log
+  `API_KEYS`, `MODELS_FILE`; `LOG_LEVEL` sets console verbosity only (the file log
   is always DEBUG).
 - Docker: `docker compose up --build` injects `.env` via `env_file` (secrets never baked in);
   the image runs as non-root `appuser`.
